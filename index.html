@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Someone So Special ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --rose-primary: #e11d48;
+      --rose-deep: #be123c;
+      --rose-soft: #ffe4e6;
+      --cream-card: #fffdf7;
+      --cream-border: #f1e3d3;
+      --text-dark: #1f1a1c;
+      --text-muted: #5c5054;
+      --gold-label: #9a6b3b;
+      --font-display: 'Cinzel', 'Cinzel Decorative', Georgia, serif;
+      --font-script: 'Dancing Script', cursive;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fff6f8 46%, #f8dce3 100%);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Ambient Falling Petals & Celebration Burst Canvas */
+    #petals-canvas,
+    #burst-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #petals-canvas {
+      z-index: 1;
+    }
+
+    #burst-canvas {
+      z-index: 30;
+    }
+
+    /* Soft Vignette Overlay */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at center, transparent 58%, rgba(225, 29, 72, 0.08) 100%);
+    }
+
+    /* Subtle Floating Music Toggle Pill */
+    .music-pill {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(225, 29, 72, 0.2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.1);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-pill:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Main Stage */
+    .app-stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Scenes */
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.985);
+      filter: blur(4px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.75s;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Top / Status Pills */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(225, 29, 72, 0.14);
+      box-shadow: 0 6px 20px rgba(190, 18, 60, 0.08);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      backdrop-filter: blur(8px);
+    }
+
+    .pill-badge.uppercase-tag {
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #7c6b70;
+      margin-bottom: 22px;
+    }
+
+    /* Scene 1: Intro Typography */
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.2vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      line-height: 1.12;
+      color: var(--text-dark);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.8s ease;
+    }
+
+    .intro-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.6rem, 6.2vw, 4.3rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-top: -4px;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 18px rgba(225, 29, 72, 0.14);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.8s ease 0.15s;
+    }
+
+    .intro-title.show,
+    .intro-script.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .intro-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 2.2vw, 1.24rem);
+      color: #3f3538;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .intro-line.sub-note {
+      font-size: clamp(0.86rem, 1.8vw, 0.98rem);
+      color: #7a6c70;
+      margin-top: 6px;
+    }
+
+    .intro-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Primary Crimson Pill Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(225, 29, 72, 0.34);
+      transition:
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s ease,
+        opacity 0.5s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 32px rgba(225, 29, 72, 0.44);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.95);
+    }
+
+    .btn-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Story Scenes Layout */
+    .story-wrapper {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Speech Bubble Cards */
+    .bubble-row {
+      width: 100%;
+      display: flex;
+      min-height: 112px;
+      margin-bottom: 6px;
+      padding: 0 12px;
+    }
+
+    .bubble-row.left {
+      justify-content: flex-start;
+      padding-left: clamp(8px, 6vw, 54px);
+    }
+
+    .bubble-row.right {
+      justify-content: flex-end;
+      padding-right: clamp(8px, 6vw, 54px);
+    }
+
+    .speech-card {
+      position: relative;
+      background: var(--cream-card);
+      border: 1.5px solid var(--cream-border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      max-width: 310px;
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 12px 30px rgba(85, 45, 55, 0.08);
+      animation: floatCard 3.6s ease-in-out infinite;
+    }
+
+    .speech-card::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      width: 16px;
+      height: 16px;
+      background: var(--cream-card);
+      border-right: 1.5px solid var(--cream-border);
+      border-bottom: 1.5px solid var(--cream-border);
+      transform: rotate(45deg);
+    }
+
+    .bubble-row.left .speech-card::after {
+      right: 36px;
+    }
+
+    .bubble-row.right .speech-card::after {
+      left: 36px;
+    }
+
+    .speaker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .speaker-tag.him {
+      color: var(--gold-label);
+    }
+
+    .speaker-tag.her {
+      color: var(--rose-deep);
+    }
+
+    .speech-text {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.48;
+      color: #2f2629;
+      min-height: 2.8em;
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      color: var(--rose-primary);
+      animation: blink 0.8s infinite;
+      margin-left: 1px;
+    }
+
+    /* Couple SVG Stage */
+    .couple-stage {
+      position: relative;
+      width: 240px;
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0 10px;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    .couple-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 14px 18px rgba(136, 42, 65, 0.14));
+    }
+
+    .status-pill-wrap {
+      margin-bottom: 14px;
+    }
+
+    /* Reply Box & Quick Chips (Scene 2) */
+    .reply-drawer {
+      width: 100%;
+      max-width: 470px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: slideUpFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .reply-drawer.open {
+      display: flex;
+    }
+
+    .reply-input-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reply-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(225, 29, 72, 0.24);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      outline: none;
+      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.06);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .reply-input:focus {
+      border-color: var(--rose-primary);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.16);
+    }
+
+    .btn-send {
+      padding: 11px 20px;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(225, 29, 72, 0.18);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: #4f4246;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      background: #fff1f2;
+      border-color: var(--rose-primary);
+      color: var(--rose-deep);
+      transform: translateY(-1px);
+    }
+
+    /* Proposal Scene (Scene 5) */
+    .proposal-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4.6vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-dark);
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+
+    .proposal-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.95rem, 2.1vw, 1.14rem);
+      color: #4b3f43;
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+
+    .proposal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 62px;
+    }
+
+    .btn-yes {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 30px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.36);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .btn-yes:hover {
+      box-shadow: 0 16px 36px rgba(225, 29, 72, 0.48);
+    }
+
+    .btn-yes-main {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-yes-sub {
+      font-size: 0.66rem;
+      font-weight: 500;
+      opacity: 0.92;
+      margin-top: 1px;
+    }
+
+    /* Runaway & Unclickable "No" Button */
+    .btn-no {
+      background: rgba(255, 255, 255, 0.96);
+      color: #5c5054;
+      border: 1.5px solid #e5d5da;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: not-allowed;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      z-index: 50;
+      transition:
+        left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .btn-no:hover {
+      background: #fff5f7;
+      border-color: #f43f5e;
+    }
+
+    .no-toast {
+      margin-top: 14px;
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .no-toast-pill {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(225, 29, 72, 0.2);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #881337;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.12);
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Shockwave Ring on YES */
+    .shockwave-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 6px solid rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 50px rgba(225, 29, 72, 0.7), inset 0 0 30px rgba(255, 228, 230, 0.9);
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+    }
+
+    .shockwave-ring.fire {
+      animation: shockwaveExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Finale Typography */
+    .finale-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 4.2vw, 2.65rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.22;
+      color: var(--text-dark);
+      max-width: 680px;
+      margin: 4px 0 12px;
+    }
+
+    .finale-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.95rem, 2.1vw, 1.15rem);
+      color: #4b3f43;
+      max-width: 560px;
+    }
+
+    /* Subtle Replay Button on Finale */
+    .replay-btn {
+      margin-top: 26px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(225, 29, 72, 0.2);
+      color: var(--rose-deep);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .replay-btn.visible {
+      opacity: 0.85;
+    }
+
+    .replay-btn:hover {
+      opacity: 1;
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Keyframes */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes shockwaveExpand {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(36);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .couple-stage {
+        width: 205px;
+        height: 185px;
+      }
+      .speech-card {
+        max-width: 270px;
+        padding: 12px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Song (Plays on loop automatically) -->
+  <audio id="bg-music" src="song.mpeg" loop autoplay preload="auto"></audio>
+
+  <button class="music-pill" id="music-toggle" title="Toggle Background Music">
+    🎵 Playing
+  </button>
+
+  <canvas id="petals-canvas"></canvas>
+  <div class="vignette"></div>
+  <div class="shockwave-ring" id="shockwave"></div>
+  <canvas id="burst-canvas"></canvas>
+
+  <main class="app-stage">
+    <!-- SCENE 1: INTRO -->
+    <section class="scene active" id="scene-1">
+      <div class="pill-badge uppercase-tag">✨ SOMETHING I'VE BEEN WANTING TO TELL YOU ✨</div>
+      <h1 class="intro-title" id="intro-title">FOR SOMEONE</h1>
+      <div class="intro-script" id="intro-script">So Special</div>
+
+      <div class="intro-lines">
+        <p class="intro-line" id="line-1">"Hey... I've been holding onto a secret for so long." ❤️</p>
+        <p class="intro-line" id="line-2">"Every time I see your smile, my world gets a little brighter." ✨</p>
+        <p class="intro-line" id="line-3">"Today, I finally gathered the courage to tell you..." 💌</p>
+        <p class="intro-line sub-note" id="line-4">
+          Take a moment, open your heart, and let me share what's on my mind...
+        </p>
+      </div>
+
+      <button class="btn-primary btn-hidden" id="btn-start">
+        See What He Wants To Say 💌
+      </button>
+    </section>
+
+    <!-- SCENE 2: HIS CONFESSION + HER REPLY -->
+    <section class="scene" id="scene-2">
+      <div class="story-wrapper">
+        <div class="bubble-row left">
+          <div class="speech-card">
+            <div class="speaker-tag him">👦 HIM</div>
+            <div class="speech-text" id="text-scene-2"></div>
+          </div>
+        </div>
+
+        <div class="couple-stage" id="art-scene-2"></div>
+
+        <div class="status-pill-wrap">
+          <div class="pill-badge">💌 Opening My Heart To You</div>
+        </div>
+
+        <button class="btn-primary btn-hidden" id="btn-open-reply">
+          Reply To Him ✍️
+        </button>
+
+        <div class="reply-drawer" id="reply-drawer">
+          <div class="reply-input-row">
+            <input
+              type="text"
+              class="reply-input"
+              id="reply-input"
+              placeholder="Type your response... (e.g. Aww! 🥰)"
+              maxlength="120"
+            />
+            <button class="btn-primary btn-send" id="btn-send-reply">Send 💌</button>
+          </div>
+          <div class="chips-wrap">
+            <button class="chip-btn" data-reply="I was hoping you'd say something... 💭">
+              💭 "I was hoping you'd say something..."
+            </button>
+            <button class="chip-btn" data-reply="Acha!... 😊">
+              😊 "Acha!..."
+            </button>
+            <button class="chip-btn" data-reply="My heart is beating so fast right now... 💓">
+              💓 "My heart is beating so fast..."
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: HER RESPONSE -->
+    <section class="scene" id="scene-3">
+      <div class="story-wrapper">
+        <div class="bubble-row right">
+          <div class="speech-card">
+            <div class="speaker-tag her">👧 HER</div>
+            <div class="speech-text" id="text-scene-3"></div>
+          </div>
+        </div>
+
+        <div class="couple-stage" id="art-scene-3"></div>
+
+        <div class="status-pill-wrap">
+          <div class="pill-badge">🌸 A Shy Blush &amp; Mutual Spark</div>
+        </div>
+
+        <button class="btn-primary btn-hidden" id="btn-to-scene-4">
+          See What He Says Next 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 4: TAKING THE GOLDEN STEP -->
+    <section class="scene" id="scene-4">
+      <div class="story-wrapper">
+        <div class="bubble-row left">
+          <div class="speech-card">
+            <div class="speaker-tag him">👦 HIM</div>
+            <div class="speech-text" id="text-scene-4"></div>
+          </div>
+        </div>
+
+        <div class="couple-stage" id="art-scene-4"></div>
+
+        <div class="status-pill-wrap">
+          <div class="pill-badge">✨ Taking The Golden Step</div>
+        </div>
+
+        <button class="btn-primary btn-hidden" id="btn-to-scene-5">
+          See His Question 💍
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 5: WILL YOU BE MINE? -->
+    <section class="scene" id="scene-5">
+      <div class="couple-stage" id="art-scene-5"></div>
+
+      <div class="status-pill-wrap">
+        <div class="pill-badge">💍 A Question From My Heart ❤️</div>
+      </div>
+
+      <h2 class="proposal-heading">WILL YOU BE MINE?</h2>
+      <p class="proposal-quote">
+        "Of all the love stories in the world, ours will forever be my favorite." ✨
+      </p>
+
+      <div class="proposal-actions">
+        <button class="btn-yes" id="btn-yes">
+          <span class="btn-yes-main">YES! 💖</span>
+          <span class="btn-yes-sub">With all my heart, YES!</span>
+        </button>
+        <button class="btn-no" id="btn-no" tabindex="-1">No</button>
+      </div>
+
+      <div class="no-toast" id="no-toast"></div>
+    </section>
+
+    <!-- SCENE 6: SHE SAID YES! -->
+    <section class="scene" id="scene-6">
+      <div class="couple-stage" id="art-scene-6"></div>
+
+      <div class="status-pill-wrap">
+        <div class="pill-badge">❤️ She Said YES! 💖</div>
+      </div>
+
+      <p class="proposal-quote" style="margin-top: 6px;">
+        "In your arms, I found my forever home... I'm never letting you go." 💕
+      </p>
+    </section>
+
+    <!-- SCENE 7: FINALE -->
+    <section class="scene" id="scene-7">
+      <div class="couple-stage" id="art-scene-7"></div>
+
+      <div class="status-pill-wrap">
+        <div class="pill-badge">🥂 A Sweet New Beginning ✨</div>
+      </div>
+
+      <h2 class="finale-heading">HERE'S TO OUR BEAUTIFUL<br />BEGINNING ❤️</h2>
+      <p class="finale-quote">
+        "I pray this is the start of a story we will both cherish forever." ✨
+      </p>
+
+      <button class="replay-btn" id="btn-replay">↻ Replay Story</button>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       0. AUTOMATIC LOOPING BACKGROUND SONG (song.mpeg)
+       ========================================================================= */
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    let userManuallyMuted = false;
+
+    bgMusic.loop = true;
+    bgMusic.volume = 0.75;
+
+    function updateMusicLabel() {
+      if (!bgMusic.paused && !bgMusic.muted) {
+        musicToggle.textContent = '🎵 Playing';
+      } else {
+        musicToggle.textContent = '🔇 Tap for Song';
+      }
+    }
+
+    function tryStartMusic() {
+      if (userManuallyMuted) return;
+      bgMusic
+        .play()
+        .then(() => {
+          updateMusicLabel();
+        })
+        .catch(() => {
+          updateMusicLabel();
+        });
+    }
+
+    // Attempt immediate autoplay on load
+    window.addEventListener('DOMContentLoaded', tryStartMusic);
+    window.addEventListener('load', tryStartMusic);
+
+    // Guarantee playback starts automatically on the very first interaction if browser blocks autoplay
+    ['pointerdown', 'click', 'touchstart', 'keydown'].forEach((evt) => {
+      document.addEventListener(
+        evt,
+        () => {
+          if (bgMusic.paused && !userManuallyMuted) {
+            tryStartMusic();
+          }
+        },
+        { passive: true }
+      );
+    });
+
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        userManuallyMuted = false;
+        bgMusic.play().then(updateMusicLabel).catch(updateMusicLabel);
+      } else {
+        userManuallyMuted = true;
+        bgMusic.pause();
+        updateMusicLabel();
+      }
+    });
+
+    /* =========================================================================
+       1. CUSTOM 3D-SHADED CHIBI COUPLE VECTOR ILLUSTRATIONS
+       ========================================================================= */
+    const SVG_DEFS = `
+      <defs>
+        <radialGradient id="skinGrad" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffe7d6"/>
+          <stop offset="70%" stop-color="#f9cbb0"/>
+          <stop offset="100%" stop-color="#eab090"/>
+        </radialGradient>
+        <radialGradient id="hairGrad" cx="35%" cy="25%" r="70%">
+          <stop offset="0%" stop-color="#5a382c"/>
+          <stop offset="55%" stop-color="#361f18"/>
+          <stop offset="100%" stop-color="#1f100c"/>
+        </radialGradient>
+        <linearGradient id="redDress" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f43f5e"/>
+          <stop offset="55%" stop-color="#d81b44"/>
+          <stop offset="100%" stop-color="#9f1239"/>
+        </linearGradient>
+        <linearGradient id="whiteShirt" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="75%" stop-color="#f1f5f9"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </linearGradient>
+        <linearGradient id="darkPants" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#334155"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+        <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(159, 18, 57, 0.22)"/>
+          <stop offset="100%" stop-color="rgba(159, 18, 57, 0)"/>
+        </radialGradient>
+      </defs>
+    `;
+
+    function getCoupleSVG(pose) {
+      if (pose === 'shy-confession') {
+        return `<svg viewBox="0 0 260 230">
+          ${SVG_DEFS}
+          <ellipse cx="130" cy="212" rx="92" ry="12" fill="url(#groundShadow)"/>
+          <g transform="translate(46, 22)">
+            <g transform="translate(-6, 98) rotate(-25)">
+              <rect x="8" y="8" width="3" height="24" rx="1.5" fill="#16a34a"/>
+              <circle cx="9.5" cy="7" r="7" fill="#e11d48"/>
+              <circle cx="8" cy="5.5" r="3.5" fill="#fb7185"/>
+            </g>
+            <rect x="24" y="138" width="11" height="36" rx="5" fill="url(#darkPants)"/>
+            <rect x="39" y="138" width="11" height="36" rx="5" fill="url(#darkPants)"/>
+            <rect x="21" y="170" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1"/>
+            <rect x="38" y="170" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1"/>
+            <rect x="20" y="88" width="34" height="54" rx="12" fill="url(#whiteShirt)"/>
+            <path d="M32 88 L37 98 L42 88" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+            <path d="M21 94 Q10 112 18 124" fill="none" stroke="url(#whiteShirt)" stroke-width="9" stroke-linecap="round"/>
+            <path d="M53 94 Q60 112 52 126" fill="none" stroke="url(#whiteShirt)" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="38" cy="52" r="32" fill="url(#skinGrad)"/>
+            <path d="M8 48 C6 18, 68 14, 70 48 C64 34, 52 30, 42 36 C32 28, 16 34, 8 48 Z" fill="url(#hairGrad)"/>
+            <path d="M14 28 Q36 8 60 26 Q50 16 36 18 Q22 18 14 28 Z" fill="url(#hairGrad)"/>
+            <circle cx="31" cy="54" r="3.4" fill="#1e1b18"/>
+            <circle cx="32" cy="53" r="1.1" fill="#ffffff"/>
+            <circle cx="50" cy="54" r="3.4" fill="#1e1b18"/>
+            <circle cx="51" cy="53" r="1.1" fill="#ffffff"/>
+            <ellipse cx="25" cy="61" rx="5" ry="2.8" fill="#fb7185" opacity="0.45"/>
+            <ellipse cx="55" cy="61" rx="5" ry="2.8" fill="#fb7185" opacity="0.45"/>
+            <path d="M37 64 Q41 68 45 64" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <g transform="translate(142, 26)">
+            <path d="M12 46 C4 85, 6 125, 16 138 C28 142, 54 142, 66 138 C76 125, 78 85, 70 46 Z" fill="url(#hairGrad)"/>
+            <rect x="27" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+            <rect x="44" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+            <rect x="24" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+            <rect x="42" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+            <path d="M25 86 L55 86 L66 140 Q40 146 14 140 Z" fill="url(#redDress)"/>
+            <rect x="24" y="104" width="32" height="5" rx="2.5" fill="#ffe4e6"/>
+            <path d="M25 90 Q18 110 34 114" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M55 90 Q62 110 46 114" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="40" cy="50" r="30" fill="url(#skinGrad)"/>
+            <path d="M10 48 C10 16, 70 16, 70 48 C60 32, 46 30, 40 36 C32 30, 18 32, 10 48 Z" fill="url(#hairGrad)"/>
+            <path d="M54 24 L64 19 L62 29 Z M54 24 L48 17 L46 27 Z" fill="#f43f5e"/>
+            <circle cx="30" cy="52" r="3.5" fill="#1e1b18"/>
+            <circle cx="29" cy="51" r="1.2" fill="#ffffff"/>
+            <circle cx="49" cy="52" r="3.5" fill="#1e1b18"/>
+            <circle cx="48" cy="51" r="1.2" fill="#ffffff"/>
+            <ellipse cx="24" cy="59" rx="5.2" ry="3" fill="#fb7185" opacity="0.5"/>
+            <ellipse cx="55" cy="59" rx="5.2" ry="3" fill="#fb7185" opacity="0.5"/>
+            <path d="M36 62 Q40 66 44 62" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+      }
+
+      if (pose === 'mutual-spark') {
+        return `<svg viewBox="0 0 260 230">
+          ${SVG_DEFS}
+          <ellipse cx="130" cy="212" rx="88" ry="12" fill="url(#groundShadow)"/>
+          <path d="M130 62 C130 56, 121 53, 121 60 C121 66, 130 72, 130 72 C130 72, 139 66, 139 60 C139 53, 130 56, 130 62 Z" fill="#f43f5e">
+            <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="2s" repeatCount="indefinite"/>
+          </path>
+          <g transform="translate(54, 22)">
+            <rect x="24" y="138" width="11" height="36" rx="5" fill="url(#darkPants)"/>
+            <rect x="39" y="138" width="11" height="36" rx="5" fill="url(#darkPants)"/>
+            <rect x="21" y="170" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1"/>
+            <rect x="38" y="170" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1"/>
+            <rect x="20" y="88" width="34" height="54" rx="12" fill="url(#whiteShirt)"/>
+            <path d="M21 94 Q14 114 22 128" fill="none" stroke="url(#whiteShirt)" stroke-width="9" stroke-linecap="round"/>
+            <path d="M53 94 Q60 114 52 128" fill="none" stroke="url(#whiteShirt)" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="38" cy="52" r="32" fill="url(#skinGrad)"/>
+            <path d="M8 48 C6 18, 68 14, 70 48 C64 34, 52 30, 42 36 C32 28, 16 34, 8 48 Z" fill="url(#hairGrad)"/>
+            <circle cx="32" cy="54" r="3.4" fill="#1e1b18"/>
+            <circle cx="33" cy="53" r="1.1" fill="#ffffff"/>
+            <circle cx="51" cy="54" r="3.4" fill="#1e1b18"/>
+            <circle cx="52" cy="53" r="1.1" fill="#ffffff"/>
+            <ellipse cx="26" cy="61" rx="6" ry="3.3" fill="#f43f5e" opacity="0.55"/>
+            <ellipse cx="56" cy="61" rx="6" ry="3.3" fill="#f43f5e" opacity="0.55"/>
+            <path d="M37 64 Q42 69 46 64" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(132, 26)">
+            <path d="M12 46 C4 85, 6 125, 16 138 C28 142, 54 142, 66 138 C76 125, 78 85, 70 46 Z" fill="url(#hairGrad)"/>
+            <rect x="27" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+            <rect x="44" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+            <rect x="24" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+            <rect x="42" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+            <path d="M25 86 L55 86 L66 140 Q40 146 14 140 Z" fill="url(#redDress)"/>
+            <rect x="24" y="104" width="32" height="5" rx="2.5" fill="#ffe4e6"/>
+            <path d="M25 90 Q18 110 34 114" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M55 90 Q62 110 46 114" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="40" cy="50" r="30" fill="url(#skinGrad)"/>
+            <path d="M10 48 C10 16, 70 16, 70 48 C60 32, 46 30, 40 36 C32 30, 18 32, 10 48 Z" fill="url(#hairGrad)"/>
+            <path d="M54 24 L64 19 L62 29 Z M54 24 L48 17 L46 27 Z" fill="#f43f5e"/>
+            <path d="M26 52 Q30 48 34 52" fill="none" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M45 52 Q49 48 53 52" fill="none" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="24" cy="59" rx="6" ry="3.3" fill="#f43f5e" opacity="0.6"/>
+            <ellipse cx="55" cy="59" rx="6" ry="3.3" fill="#f43f5e" opacity="0.6"/>
+            <path d="M36 62 Q40 67 44 62" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+      }
+
+      if (pose === 'golden-step') {
+        return `<svg viewBox="0 0 260 230">
+          ${SVG_DEFS}
+          <ellipse cx="130" cy="212" rx="90" ry="12" fill="url(#groundShadow)"/>
+          <g transform="translate(50, 22)">
+            <rect x="24" y="138" width="11" height="36" rx="5" fill="url(#darkPants)"/>
+            <rect x="41" y="138" width="11" height="36" rx="5" fill="url(#darkPants)"/>
+            <rect x="21" y="170" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1"/>
+            <rect x="40" y="170" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1"/>
+            <rect x="20" y="88" width="34" height="54" rx="12" fill="url(#whiteShirt)"/>
+            <path d="M21 94 Q14 114 22 128" fill="none" stroke="url(#whiteShirt)" stroke-width="9" stroke-linecap="round"/>
+            <path d="M52 96 Q68 102 78 96" fill="none" stroke="url(#whiteShirt)" stroke-width="9" stroke-linecap="round"/>
+            <g transform="translate(76, 74) rotate(22)">
+              <rect x="6" y="8" width="3" height="24" rx="1.5" fill="#16a34a"/>
+              <path d="M7 18 L14 14 L9 21 Z" fill="#22c55e"/>
+              <circle cx="7.5" cy="7" r="7.5" fill="#e11d48"/>
+              <circle cx="6" cy="5.5" r="3.5" fill="#fb7185"/>
+            </g>
+            <circle cx="38" cy="52" r="32" fill="url(#skinGrad)"/>
+            <path d="M8 48 C6 18, 68 14, 70 48 C64 34, 52 30, 42 36 C32 28, 16 34, 8 48 Z" fill="url(#hairGrad)"/>
+            <circle cx="32" cy="54" r="3.4" fill="#1e1b18"/>
+            <circle cx="33" cy="53" r="1.1" fill="#ffffff"/>
+            <circle cx="51" cy="54" r="3.4" fill="#1e1b18"/>
+            <circle cx="52" cy="53" r="1.1" fill="#ffffff"/>
+            <ellipse cx="26" cy="61" rx="5.5" ry="3" fill="#f43f5e" opacity="0.5"/>
+            <ellipse cx="56" cy="61" rx="5.5" ry="3" fill="#f43f5e" opacity="0.5"/>
+            <path d="M37 64 Q42 69 47 64" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(138, 26)">
+            <path d="M12 46 C4 85, 6 125, 16 138 C28 142, 54 142, 66 138 C76 125, 78 85, 70 46 Z" fill="url(#hairGrad)"/>
+            <rect x="27" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+            <rect x="44" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+            <rect x="24" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+            <rect x="42" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+            <path d="M25 86 L55 86 L66 140 Q40 146 14 140 Z" fill="url(#redDress)"/>
+            <rect x="24" y="104" width="32" height="5" rx="2.5" fill="#ffe4e6"/>
+            <path d="M25 90 Q16 106 30 112" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M55 90 Q62 110 46 114" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="40" cy="50" r="30" fill="url(#skinGrad)"/>
+            <path d="M10 48 C10 16, 70 16, 70 48 C60 32, 46 30, 40 36 C32 30, 18 32, 10 48 Z" fill="url(#hairGrad)"/>
+            <path d="M54 24 L64 19 L62 29 Z M54 24 L48 17 L46 27 Z" fill="#f43f5e"/>
+            <circle cx="30" cy="52" r="3.6" fill="#1e1b18"/>
+            <circle cx="29" cy="51" r="1.2" fill="#ffffff"/>
+            <circle cx="49" cy="52" r="3.6" fill="#1e1b18"/>
+            <circle cx="48" cy="51" r="1.2" fill="#ffffff"/>
+            <ellipse cx="24" cy="59" rx="5.5" ry="3.2" fill="#f43f5e" opacity="0.55"/>
+            <ellipse cx="55" cy="59" rx="5.5" ry="3.2" fill="#f43f5e" opacity="0.55"/>
+            <path d="M36 62 Q40 67 44 62" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+      }
+
+      if (pose === 'proposal') {
+        return `<svg viewBox="0 0 260 230">
+          ${SVG_DEFS}
+          <ellipse cx="130" cy="212" rx="95" ry="12" fill="url(#groundShadow)"/>
+          <g transform="translate(46, 48)">
+            <path d="M24 114 L18 144 L34 144" fill="none" stroke="url(#darkPants)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 114 L52 126 L52 146" fill="none" stroke="url(#darkPants)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="46" y="144" width="15" height="8" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <rect x="20" y="66" width="34" height="50" rx="12" fill="url(#whiteShirt)"/>
+            <path d="M50 76 Q68 82 80 74" fill="none" stroke="url(#whiteShirt)" stroke-width="8.5" stroke-linecap="round"/>
+            <g transform="translate(76, 56)">
+              <rect x="0" y="10" width="18" height="12" rx="3" fill="#be123c"/>
+              <path d="M0 10 L9 2 L18 10 Z" fill="#9f1239"/>
+              <circle cx="9" cy="9" r="3.5" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+              <polygon points="9,2 12,5 9,8 6,5" fill="#e0f2fe"/>
+            </g>
+            <circle cx="38" cy="34" r="30" fill="url(#skinGrad)"/>
+            <path d="M9 31 C7 3, 67 0, 69 31 C63 18, 51 14, 41 20 C31 12, 17 18, 9 31 Z" fill="url(#hairGrad)"/>
+            <circle cx="33" cy="35" r="3.3" fill="#1e1b18"/>
+            <circle cx="34" cy="34" r="1.1" fill="#ffffff"/>
+            <circle cx="51" cy="35" r="3.3" fill="#1e1b18"/>
+            <circle cx="52" cy="34" r="1.1" fill="#ffffff"/>
+            <ellipse cx="27" cy="42" rx="5.5" ry="3" fill="#f43f5e" opacity="0.5"/>
+            <ellipse cx="56" cy="42" rx="5.5" ry="3" fill="#f43f5e" opacity="0.5"/>
+            <path d="M38 45 Q43 50 48 45" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(142, 26)">
+            <path d="M12 46 C4 85, 6 125, 16 138 C28 142, 54 142, 66 138 C76 125, 78 85, 70 46 Z" fill="url(#hairGrad)"/>
+            <rect x="27" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+            <rect x="44" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+            <rect x="24" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+            <rect x="42" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+            <path d="M25 86 L55 86 L66 140 Q40 146 14 140 Z" fill="url(#redDress)"/>
+            <rect x="24" y="104" width="32" height="5" rx="2.5" fill="#ffe4e6"/>
+            <path d="M25 90 Q14 76 26 66" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M55 90 Q66 76 54 66" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="40" cy="50" r="30" fill="url(#skinGrad)"/>
+            <path d="M10 48 C10 16, 70 16, 70 48 C60 32, 46 30, 40 36 C32 30, 18 32, 10 48 Z" fill="url(#hairGrad)"/>
+            <path d="M54 24 L64 19 L62 29 Z M54 24 L48 17 L46 27 Z" fill="#f43f5e"/>
+            <circle cx="30" cy="51" r="3.8" fill="#1e1b18"/>
+            <circle cx="29" cy="50" r="1.3" fill="#ffffff"/>
+            <circle cx="49" cy="51" r="3.8" fill="#1e1b18"/>
+            <circle cx="48" cy="50" r="1.3" fill="#ffffff"/>
+            <ellipse cx="23" cy="58" rx="6" ry="3.4" fill="#f43f5e" opacity="0.6"/>
+            <ellipse cx="56" cy="58" rx="6" ry="3.4" fill="#f43f5e" opacity="0.6"/>
+            <ellipse cx="40" cy="63" rx="3.5" ry="4.2" fill="#e11d48"/>
+          </g>
+        </svg>`;
+      }
+
+      /* Default / 'embrace' (Scenes 6 & 7) */
+      return `<svg viewBox="0 0 260 230">
+        ${SVG_DEFS}
+        <ellipse cx="130" cy="212" rx="76" ry="12" fill="url(#groundShadow)"/>
+        <path d="M84 44 C84 39, 77 37, 77 43 C77 48, 84 53, 84 53 C84 53, 91 48, 91 43 C91 37, 84 39, 84 44 Z" fill="#fb7185">
+          <animateTransform attributeName="transform" type="translate" values="0,0; -4,-8; 0,0" dur="2.4s" repeatCount="indefinite"/>
+        </path>
+        <path d="M178 40 C178 35, 171 33, 171 39 C171 44, 178 49, 178 49 C178 49, 185 44, 185 39 C185 33, 178 35, 178 40 Z" fill="#e11d48">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 4,-9; 0,0" dur="2.1s" repeatCount="indefinite"/>
+        </path>
+        <path d="M130 24 C130 18, 121 15, 121 22 C121 28, 130 35, 130 35 C130 35, 139 28, 139 22 C139 15, 130 18, 130 24 Z" fill="#f43f5e">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,0" dur="2.7s" repeatCount="indefinite"/>
+        </path>
+
+        <path d="M122 68 C114 106, 118 148, 128 162 C142 166, 166 166, 176 162 C186 148, 186 106, 178 68 Z" fill="url(#hairGrad)"/>
+
+        <g transform="translate(72, 22)">
+          <rect x="24" y="138" width="11" height="36" rx="5" fill="url(#darkPants)"/>
+          <rect x="38" y="138" width="11" height="36" rx="5" fill="url(#darkPants)"/>
+          <rect x="21" y="170" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="37" y="170" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="20" y="88" width="34" height="54" rx="12" fill="url(#whiteShirt)"/>
+          <circle cx="38" cy="52" r="31" fill="url(#skinGrad)"/>
+          <path d="M8 48 C6 18, 68 14, 70 48 C64 34, 52 30, 42 36 C32 28, 16 34, 8 48 Z" fill="url(#hairGrad)"/>
+          <path d="M30 53 Q34 49 38 53" fill="none" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M47 53 Q51 49 55 53" fill="none" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="27" cy="60" rx="5.5" ry="3" fill="#f43f5e" opacity="0.55"/>
+          <path d="M38 64 Q43 69 48 64" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+
+        <g transform="translate(114, 26)">
+          <rect x="27" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+          <rect x="43" y="136" width="9" height="34" rx="4.5" fill="url(#skinGrad)"/>
+          <rect x="24" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+          <rect x="41" y="166" width="14" height="8" rx="4" fill="#be123c"/>
+          <path d="M25 86 L55 86 L65 140 Q40 146 15 140 Z" fill="url(#redDress)"/>
+          <rect x="24" y="104" width="32" height="5" rx="2.5" fill="#ffe4e6"/>
+          <path d="M26 94 Q10 104 4 102" fill="none" stroke="url(#skinGrad)" stroke-width="7.5" stroke-linecap="round"/>
+          <circle cx="40" cy="50" r="29" fill="url(#skinGrad)"/>
+          <path d="M11 48 C11 16, 69 16, 69 48 C59 32, 46 30, 40 36 C32 30, 19 32, 11 48 Z" fill="url(#hairGrad)"/>
+          <path d="M54 24 L64 19 L62 29 Z M54 24 L48 17 L46 27 Z" fill="#f43f5e"/>
+          <path d="M25 51 Q29 47 33 51" fill="none" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M43 51 Q47 47 51 51" fill="none" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="52" cy="58" rx="5.5" ry="3" fill="#f43f5e" opacity="0.55"/>
+          <path d="M33 62 Q38 67 43 62" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+
+        <path d="M96 122 Q122 132 146 124" fill="none" stroke="url(#whiteShirt)" stroke-width="9" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    document.getElementById('art-scene-2').innerHTML = getCoupleSVG('shy-confession');
+    document.getElementById('art-scene-3').innerHTML = getCoupleSVG('mutual-spark');
+    document.getElementById('art-scene-4').innerHTML = getCoupleSVG('golden-step');
+    document.getElementById('art-scene-5').innerHTML = getCoupleSVG('proposal');
+    document.getElementById('art-scene-6').innerHTML = getCoupleSVG('embrace');
+    document.getElementById('art-scene-7').innerHTML = getCoupleSVG('embrace');
+
+    /* =========================================================================
+       2. AMBIENT FALLING ROSE PETALS & CELEBRATION EXPLOSION CANVAS
+       ========================================================================= */
+    const petalsCanvas = document.getElementById('petals-canvas');
+    const pCtx = petalsCanvas.getContext('2d');
+    const burstCanvas = document.getElementById('burst-canvas');
+    const bCtx = burstCanvas.getContext('2d');
+
+    let W = (petalsCanvas.width = burstCanvas.width = window.innerWidth);
+    let H = (petalsCanvas.height = burstCanvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      W = petalsCanvas.width = burstCanvas.width = window.innerWidth;
+      H = petalsCanvas.height = burstCanvas.height = window.innerHeight;
+    });
+
+    const petalColors = ['#f43f5e', '#fb7185', '#fda4af', '#e11d48', '#fecdd3', '#be123c'];
+    const petals = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      size: 4 + Math.random() * 6,
+      speedY: 0.45 + Math.random() * 0.85,
+      speedX: -0.35 + Math.random() * 0.7,
+      angle: Math.random() * Math.PI * 2,
+      spin: -0.02 + Math.random() * 0.04,
+      swayOffset: Math.random() * Math.PI * 2,
+      color: petalColors[Math.floor(Math.random() * petalColors.length)],
+      alpha: 0.45 + Math.random() * 0.45,
+      isHeart: Math.random() < 0.25
+    }));
+
+    function drawHeart(ctx, x, y, size, color, alpha, rot = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const s = size * 0.6;
+      ctx.moveTo(0, s * 0.4);
+      ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.8, s * 0.6, 0, s * 1.7);
+      ctx.bezierCurveTo(s * 1.8, s * 0.6, s, -s * 0.4, 0, s * 0.4);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, W, H);
+      for (const p of petals) {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.015 + p.swayOffset) * 0.35;
+        p.angle += p.spin;
+
+        if (p.y > H + 15) {
+          p.y = -15;
+          p.x = Math.random() * W;
+        }
+        if (p.x > W + 15) p.x = -15;
+        if (p.x < -15) p.x = W + 15;
+
+        if (p.isHeart) {
+          drawHeart(pCtx, p.x, p.y, p.size, p.color, p.alpha, p.angle);
+        } else {
+          pCtx.save();
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.angle);
+          pCtx.globalAlpha = p.alpha;
+          pCtx.fillStyle = p.color;
+          pCtx.beginPath();
+          pCtx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.restore();
+        }
+      }
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    let burstParticles = [];
+    function triggerHeartExplosion() {
+      const emojis = ['❤️', '💖', '💕', '🌹', '✨', '💓', '🥰'];
+      for (let i = 0; i < 65; i++) {
+        const angle = (Math.PI * 2 * i) / 65 + (Math.random() - 0.5) * 0.25;
+        const speed = 3 + Math.random() * 11;
+        burstParticles.push({
+          x: W / 2,
+          y: H / 2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          gravity: 0.14,
+          size: 16 + Math.random() * 16,
+          emoji: emojis[Math.floor(Math.random() * emojis.length)],
+          alpha: 1,
+          rot: (Math.random() - 0.5) * 0.5,
+          vRot: (Math.random() - 0.5) * 0.06
+        });
+      }
+    }
+
+    function animateBurst() {
+      bCtx.clearRect(0, 0, W, H);
+      burstParticles = burstParticles.filter((pt) => pt.alpha > 0.02);
+      for (const pt of burstParticles) {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += pt.gravity;
+        pt.vx *= 0.985;
+        pt.rot += pt.vRot;
+        pt.alpha -= 0.011;
+
+        bCtx.save();
+        bCtx.translate(pt.x, pt.y);
+        bCtx.rotate(pt.rot);
+        bCtx.globalAlpha = Math.max(0, pt.alpha);
+        bCtx.font = `${pt.size}px serif`;
+        bCtx.textAlign = 'center';
+        bCtx.textBaseline = 'middle';
+        bCtx.fillText(pt.emoji, 0, 0);
+        bCtx.restore();
+      }
+      requestAnimationFrame(animateBurst);
+    }
+    animateBurst();
+
+    /* =========================================================================
+       3. SOFT ROMANTIC WEB AUDIO CHIME
+       ========================================================================= */
+    let audioCtx = null;
+    function playSoftChime(notes = [523.25, 659.25, 783.99]) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.04, now + idx * 0.11 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.85);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.9);
+        });
+      } catch (_) {}
+    }
+
+    /* =========================================================================
+       4. SCENE FLOW, TYPEWRITER ENGINE & RUNAWAY UNCLICKABLE "NO" BUTTON
+       ========================================================================= */
+    let currentScene = 1;
+    let activeTimers = [];
+
+    function clearTimers() {
+      activeTimers.forEach((id) => clearTimeout(id));
+      activeTimers = [];
+    }
+
+    function schedule(fn, delay) {
+      const id = setTimeout(fn, delay);
+      activeTimers.push(id);
+      return id;
+    }
+
+    function showScene(num) {
+      clearTimers();
+      document.querySelectorAll('.scene').forEach((el) => el.classList.remove('active'));
+      const target = document.getElementById(`scene-${num}`);
+      if (target) target.classList.add('active');
+      currentScene = num;
+
+      if (num !== 5) {
+        resetNoButtonPosition();
+      }
+    }
+
+    function typeWriter(element, text, speed = 28, onComplete = null) {
+      element.textContent = '';
+      element.classList.add('typing-cursor');
+      const chars = Array.from(text);
+      let index = 0;
+
+      function step() {
+        if (index < chars.length) {
+          element.textContent += chars[index];
+          index++;
+          schedule(step, speed);
+        } else {
+          element.classList.remove('typing-cursor');
+          if (onComplete) onComplete();
+        }
+      }
+      step();
+    }
+
+    // Scene 1 Entrance Sequence
+    function startIntro() {
+      showScene(1);
+      const ids = ['intro-title', 'intro-script', 'line-1', 'line-2', 'line-3', 'line-4'];
+      ids.forEach((id) => document.getElementById(id).classList.remove('show'));
+      const btnStart = document.getElementById('btn-start');
+      btnStart.classList.remove('btn-visible');
+      btnStart.classList.add('btn-hidden');
+
+      schedule(() => {
+        document.getElementById('intro-title').classList.add('show');
+        document.getElementById('intro-script').classList.add('show');
+      }, 300);
+
+      schedule(() => document.getElementById('line-1').classList.add('show'), 800);
+      schedule(() => document.getElementById('line-2').classList.add('show'), 1450);
+      schedule(() => document.getElementById('line-3').classList.add('show'), 2100);
+      schedule(() => document.getElementById('line-4').classList.add('show'), 2700);
+      schedule(() => {
+        btnStart.classList.remove('btn-hidden');
+        btnStart.classList.add('btn-visible');
+      }, 3250);
+    }
+
+    // Scene 1 -> Scene 2
+    document.getElementById('btn-start').addEventListener('click', () => {
+      playSoftChime([523.25, 659.25]);
+      showScene(2);
+
+      const btnOpenReply = document.getElementById('btn-open-reply');
+      const replyDrawer = document.getElementById('reply-drawer');
+      btnOpenReply.style.display = 'inline-flex';
+      btnOpenReply.classList.remove('btn-visible');
+      btnOpenReply.classList.add('btn-hidden');
+      replyDrawer.classList.remove('open');
+      document.getElementById('reply-input').value = '';
+
+      const msg2 =
+        "I've been hiding these feelings inside my heart for so long... I just really needed to tell you today. ❤️";
+      typeWriter(document.getElementById('text-scene-2'), msg2, 26, () => {
+        schedule(() => {
+          btnOpenReply.classList.remove('btn-hidden');
+          btnOpenReply.classList.add('btn-visible');
+        }, 250);
+      });
+    });
+
+    // Open Reply Drawer in Scene 2
+    document.getElementById('btn-open-reply').addEventListener('click', () => {
+      playSoftChime([587.33, 783.99]);
+      const btnOpenReply = document.getElementById('btn-open-reply');
+      const replyDrawer = document.getElementById('reply-drawer');
+      btnOpenReply.style.display = 'none';
+      replyDrawer.classList.add('open');
+      document.getElementById('reply-input').focus();
+    });
+
+    // Handle Submitting Her Reply -> Scene 3
+    function submitHerReply(replyText) {
+      const cleaned = replyText.trim() || 'My heart is beating so fast right now... 💓';
+      playSoftChime([659.25, 880]);
+      showScene(3);
+
+      const btnTo4 = document.getElementById('btn-to-scene-4');
+      btnTo4.classList.remove('btn-visible');
+      btnTo4.classList.add('btn-hidden');
+
+      typeWriter(document.getElementById('text-scene-3'), `"${cleaned}"`, 30, () => {
+        schedule(() => {
+          btnTo4.classList.remove('btn-hidden');
+          btnTo4.classList.add('btn-visible');
+        }, 250);
+      });
+    }
+
+    document.getElementById('btn-send-reply').addEventListener('click', () => {
+      submitHerReply(document.getElementById('reply-input').value);
+    });
+
+    document.getElementById('reply-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        submitHerReply(e.target.value);
+      }
+    });
+
+    document.querySelectorAll('.chip-btn').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-reply');
+        document.getElementById('reply-input').value = val;
+        submitHerReply(val);
+      });
+    });
+
+    // Scene 3 -> Scene 4
+    document.getElementById('btn-to-scene-4').addEventListener('click', () => {
+      playSoftChime([523.25, 659.25, 783.99]);
+      showScene(4);
+
+      const btnTo5 = document.getElementById('btn-to-scene-5');
+      btnTo5.classList.remove('btn-visible');
+      btnTo5.classList.add('btn-hidden');
+
+      const msg4 =
+        '"Seeing your response gives me all the courage I need. There\'s just one thing I want to ask you..." 🌹';
+      typeWriter(document.getElementById('text-scene-4'), msg4, 26, () => {
+        schedule(() => {
+          btnTo5.classList.remove('btn-hidden');
+          btnTo5.classList.add('btn-visible');
+        }, 250);
+      });
+    });
+
+    // Scene 4 -> Scene 5 (Proposal + Runaway Unclickable "No" Button)
+    let noCount = 0;
+    let isNoFloating = false;
+    let lastDodgeTime = 0;
+
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo = document.getElementById('btn-no');
+
+    const noMessages = [
+      "Nice try! That button doesn't want to be clicked! 😊",
+      'Too slow! Only YES is waiting for you! 💖',
+      "Error 404: 'NO' option escaped! 💓",
+      'Pakka socha? Mujhse aacha naa koni! 😉💕'
+    ];
+
+    function resetNoButtonPosition() {
+      isNoFloating = false;
+      btnNo.style.position = '';
+      btnNo.style.left = '';
+      btnNo.style.top = '';
+      btnNo.style.margin = '';
+      btnNo.style.transform = 'scale(1)';
+    }
+
+    function dodgeNoButton(cursorX = W / 2, cursorY = H / 2) {
+      const now = Date.now();
+      if (now - lastDodgeTime < 140) return;
+      lastDodgeTime = now;
+
+      const currentRect = btnNo.getBoundingClientRect();
+
+      // Switch smoothly to fixed viewport positioning on first dodge
+      if (!isNoFloating) {
+        btnNo.style.position = 'fixed';
+        btnNo.style.left = `${currentRect.left}px`;
+        btnNo.style.top = `${currentRect.top}px`;
+        btnNo.style.margin = '0';
+        isNoFloating = true;
+        void btnNo.offsetWidth; // force reflow so transition animates smoothly
+      }
+
+      const padding = 28;
+      const maxX = Math.max(padding, W - currentRect.width - padding);
+      const maxY = Math.max(padding + 36, H - currentRect.height - padding);
+      const yesRect = btnYes.getBoundingClientRect();
+
+      let nextX = padding;
+      let nextY = padding;
+
+      // Find a random safe location far from cursor and not overlapping YES
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const candidateX = padding + Math.random() * (maxX - padding);
+        const candidateY = padding + 36 + Math.random() * (maxY - (padding + 36));
+
+        const centerX = candidateX + currentRect.width / 2;
+        const centerY = candidateY + currentRect.height / 2;
+        const distFromCursor = Math.hypot(centerX - cursorX, centerY - cursorY);
+
+        const overlapsYes =
+          candidateX < yesRect.right + 20 &&
+          candidateX + currentRect.width > yesRect.left - 20 &&
+          candidateY < yesRect.bottom + 20 &&
+          candidateY + currentRect.height > yesRect.top - 20;
+
+        if (distFromCursor > 150 && !overlapsYes) {
+          nextX = candidateX;
+          nextY = candidateY;
+          break;
+        }
+        nextX = candidateX;
+        nextY = candidateY;
+      }
+
+      btnNo.style.left = `${Math.round(nextX)}px`;
+      btnNo.style.top = `${Math.round(nextY)}px`;
+
+      // Show cute message and gently enlarge the YES button
+      const toast = document.getElementById('no-toast');
+      const msg = noMessages[noCount % noMessages.length];
+      toast.innerHTML = `<div class="no-toast-pill">${msg}</div>`;
+
+      noCount++;
+      const yesScale = Math.min(1 + noCount * 0.06, 1.38);
+      btnYes.style.transform = `scale(${yesScale})`;
+    }
+
+    // Proximity sensor: runs away as soon as cursor comes near "No"
+    document.addEventListener('mousemove', (e) => {
+      if (currentScene !== 5) return;
+      const rect = btnNo.getBoundingClientRect();
+      const nearestX = Math.max(rect.left, Math.min(e.clientX, rect.right));
+      const nearestY = Math.max(rect.top, Math.min(e.clientY, rect.bottom));
+      const distance = Math.hypot(e.clientX - nearestX, e.clientY - nearestY);
+
+      if (distance < 95) {
+        dodgeNoButton(e.clientX, e.clientY);
+      }
+    });
+
+    // Extra guards for fast hover, touch devices, and making clicks completely impossible
+    btnNo.addEventListener('mouseenter', (e) => {
+      if (currentScene === 5) dodgeNoButton(e.clientX, e.clientY);
+    });
+
+    btnNo.addEventListener(
+      'touchstart',
+      (e) => {
+        if (currentScene === 5) {
+          e.preventDefault();
+          const touch = e.touches[0];
+          dodgeNoButton(touch ? touch.clientX : W / 2, touch ? touch.clientY : H / 2);
+        }
+      },
+      { passive: false }
+    );
+
+    btnNo.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (currentScene === 5) dodgeNoButton(e.clientX, e.clientY);
+    });
+
+    btnNo.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (currentScene === 5) dodgeNoButton(e.clientX, e.clientY);
+    });
+
+    document.getElementById('btn-to-scene-5').addEventListener('click', () => {
+      playSoftChime([587.33, 739.99, 880]);
+      noCount = 0;
+      btnYes.style.transform = 'scale(1)';
+      resetNoButtonPosition();
+      document.getElementById('no-toast').innerHTML = '';
+      showScene(5);
+    });
+
+    // Clicking "YES! 💖" -> Shockwave + Heart Explosion -> Scene 6 -> Scene 7
+    btnYes.addEventListener('click', () => {
+      playSoftChime([523.25, 659.25, 783.99, 1046.5]);
+
+      const shockwave = document.getElementById('shockwave');
+      shockwave.classList.remove('fire');
+      void shockwave.offsetWidth;
+      shockwave.classList.add('fire');
+
+      triggerHeartExplosion();
+      showScene(6);
+
+      schedule(() => {
+        showScene(7);
+        const replayBtn = document.getElementById('btn-replay');
+        replayBtn.classList.remove('visible');
+        schedule(() => replayBtn.classList.add('visible'), 1800);
+      }, 4400);
+    });
+
+    // Replay Button
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      playSoftChime([523.25, 659.25]);
+      startIntro();
+    });
+
+    // Boot
+    startIntro();
+  </script>
+</body>
+</html>
