@@ -71,34 +71,6 @@
       background: radial-gradient(circle at center, transparent 58%, rgba(225, 29, 72, 0.08) 100%);
     }
 
-    /* Subtle Floating Music Toggle Pill */
-    .music-pill {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 60;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(225, 29, 72, 0.2);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--rose-deep);
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.1);
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .music-pill:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
-    }
-
     /* Main Stage */
     .app-stage {
       position: relative;
@@ -685,12 +657,50 @@
   </style>
 </head>
 <body>
-  <!-- Background Song (Plays on loop automatically) -->
-  <audio id="bg-music" src="song.mpeg" loop autoplay preload="auto"></audio>
+  <!-- Unstoppable Automatic Looping Song -->
+  <audio id="bg-music" src="song.mpeg" loop autoplay playsinline preload="auto" style="display:none;"></audio>
+  <script>
+    (function () {
+      const music = document.getElementById('bg-music');
+      music.loop = true;
+      music.muted = false;
+      music.volume = 1.0;
 
-  <button class="music-pill" id="music-toggle" title="Toggle Background Music">
-    🎵 Playing
-  </button>
+      function forcePlay() {
+        music.muted = false;
+        music.volume = 1.0;
+        if (music.paused) {
+          const promise = music.play();
+          if (promise && typeof promise.catch === 'function') {
+            promise.catch(function () {});
+          }
+        }
+      }
+
+      // 1. Try playing immediately on page load & audio readiness
+      forcePlay();
+      ['DOMContentLoaded', 'load', 'pageshow', 'focus', 'visibilitychange'].forEach(function (evt) {
+        window.addEventListener(evt, forcePlay);
+        document.addEventListener(evt, forcePlay);
+      });
+      ['loadeddata', 'canplay', 'canplaythrough'].forEach(function (evt) {
+        music.addEventListener(evt, forcePlay);
+      });
+
+      // 2. If browser blocks unmuted autoplay before first interaction, start silently on ANY tap/click/key
+      ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'].forEach(function (evt) {
+        window.addEventListener(evt, forcePlay, { capture: true, passive: true });
+      });
+
+      // 3. Make it impossible to stop or pause
+      music.addEventListener('pause', forcePlay);
+      music.addEventListener('ended', function () {
+        music.currentTime = 0;
+        forcePlay();
+      });
+      setInterval(forcePlay, 800);
+    })();
+  </script>
 
   <canvas id="petals-canvas"></canvas>
   <div class="vignette"></div>
@@ -863,65 +873,6 @@
   </main>
 
   <script>
-    /* =========================================================================
-       0. AUTOMATIC LOOPING BACKGROUND SONG (song.mpeg)
-       ========================================================================= */
-    const bgMusic = document.getElementById('bg-music');
-    const musicToggle = document.getElementById('music-toggle');
-    let userManuallyMuted = false;
-
-    bgMusic.loop = true;
-    bgMusic.volume = 0.75;
-
-    function updateMusicLabel() {
-      if (!bgMusic.paused && !bgMusic.muted) {
-        musicToggle.textContent = '🎵 Playing';
-      } else {
-        musicToggle.textContent = '🔇 Tap for Song';
-      }
-    }
-
-    function tryStartMusic() {
-      if (userManuallyMuted) return;
-      bgMusic
-        .play()
-        .then(() => {
-          updateMusicLabel();
-        })
-        .catch(() => {
-          updateMusicLabel();
-        });
-    }
-
-    // Attempt immediate autoplay on load
-    window.addEventListener('DOMContentLoaded', tryStartMusic);
-    window.addEventListener('load', tryStartMusic);
-
-    // Guarantee playback starts automatically on the very first interaction if browser blocks autoplay
-    ['pointerdown', 'click', 'touchstart', 'keydown'].forEach((evt) => {
-      document.addEventListener(
-        evt,
-        () => {
-          if (bgMusic.paused && !userManuallyMuted) {
-            tryStartMusic();
-          }
-        },
-        { passive: true }
-      );
-    });
-
-    musicToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (bgMusic.paused) {
-        userManuallyMuted = false;
-        bgMusic.play().then(updateMusicLabel).catch(updateMusicLabel);
-      } else {
-        userManuallyMuted = true;
-        bgMusic.pause();
-        updateMusicLabel();
-      }
-    });
-
     /* =========================================================================
        1. CUSTOM 3D-SHADED CHIBI COUPLE VECTOR ILLUSTRATIONS
        ========================================================================= */
@@ -1562,14 +1513,13 @@
 
       const currentRect = btnNo.getBoundingClientRect();
 
-      // Switch smoothly to fixed viewport positioning on first dodge
       if (!isNoFloating) {
         btnNo.style.position = 'fixed';
         btnNo.style.left = `${currentRect.left}px`;
         btnNo.style.top = `${currentRect.top}px`;
         btnNo.style.margin = '0';
         isNoFloating = true;
-        void btnNo.offsetWidth; // force reflow so transition animates smoothly
+        void btnNo.offsetWidth;
       }
 
       const padding = 28;
@@ -1580,7 +1530,6 @@
       let nextX = padding;
       let nextY = padding;
 
-      // Find a random safe location far from cursor and not overlapping YES
       for (let attempt = 0; attempt < 25; attempt++) {
         const candidateX = padding + Math.random() * (maxX - padding);
         const candidateY = padding + 36 + Math.random() * (maxY - (padding + 36));
@@ -1607,7 +1556,6 @@
       btnNo.style.left = `${Math.round(nextX)}px`;
       btnNo.style.top = `${Math.round(nextY)}px`;
 
-      // Show cute message and gently enlarge the YES button
       const toast = document.getElementById('no-toast');
       const msg = noMessages[noCount % noMessages.length];
       toast.innerHTML = `<div class="no-toast-pill">${msg}</div>`;
@@ -1630,7 +1578,6 @@
       }
     });
 
-    // Extra guards for fast hover, touch devices, and making clicks completely impossible
     btnNo.addEventListener('mouseenter', (e) => {
       if (currentScene === 5) dodgeNoButton(e.clientX, e.clientY);
     });
